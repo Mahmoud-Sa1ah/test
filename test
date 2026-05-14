@@ -1,0 +1,40 @@
+import hashlib
+def isprime(num):
+    if num <= 1 : 
+        return False
+    for i in range(2,num):
+        if num % i ==0:
+            return False
+    return True
+def gdc(a,b):
+    while b:
+        a,b=b,a%b
+    return a
+def find_e(phi):
+    for e in range(2,phi):
+        if gdc(e,phi)==1:
+            return e
+def find_d(e,phi):
+    for d in range(1,phi):
+        if (d*e) % phi ==1:
+            return d
+p=int(input())
+q=int(input())
+if not isprime(p) or not isprime(q):
+    print("error")
+else:
+    n=p*q
+    phi=(p-1)*(q-1)
+    e=find_e(phi)
+    d=find_d(e,phi)
+    file = open("C:\\Users\\AIO\\Downloads\\input.txt", "r", encoding="utf-8")
+    text = file.read()
+    file.close() # إغلاق الملف بعد القراءة
+    # text=input("text")
+    message=[ord(c) for c in text ]
+    enc=[(m**e)%n for m in message]
+    dec=[(c**d)%n for c in enc]
+    dec_text=''.join(chr(m) for m in dec)
+    md5=hashlib.md5(str(enc).encode()).hexdigest()
+    print("md5 , RSA",md5)
+    print("dec",dec_text)
